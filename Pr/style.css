@@ -1,0 +1,547 @@
+@import url('https://fonts.googleapis.com/css2?family=Lora:wght@400;700&display=swap');
+
+/* =========================================
+   1. VARIABLES & RESET
+   ========================================= */
+:root {
+  --primary: #002147;
+  --primary-dark: #001530;
+  --primary-light: #003366;
+  --accent: #FFD700;
+  --accent-gradient: linear-gradient(135deg, #FFD700, #FFC107);
+  --text-dark: #333333;
+  --background-light: #f8f9fa;
+  --border-radius: 8px;
+  --shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  --transition: all 0.3s ease;
+}
+
+body {
+  font-family: 'Poppins', Arial, sans-serif;
+  /* Gold gradient background */
+  background: linear-gradient(135deg, #fff 0%, #fff8e1 40%, #FFD700 100%);
+  background-attachment: fixed;
+  background-size: cover;
+  color: var(--text-dark);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Subtle gold shimmer overlay */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: radial-gradient(rgba(255, 215, 0, 0.08) 1px, transparent 1px);
+  background-size: 50px 50px;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+/* =========================================
+   2. HEADER & LOGO
+   ========================================= */
+.hub-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(135deg, #FFD700, #fff8e1);
+  padding: 0.8rem 1.5rem;
+  border-bottom: 2px solid #FFD700;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  margin-bottom: 2rem;
+}
+
+.logo-section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sti-logo {
+  width: 160px;
+  display: block;
+  margin: 0 auto 1rem;
+  filter: drop-shadow(0 2px 6px rgba(255, 215, 0, 0.6));
+}
+
+.hub-header h1 {
+  font-size: 2rem;
+  color: var(--primary);
+  margin-bottom: 0.5rem;
+}
+
+.hub-header h1 i {
+  margin-right: 8px;
+  color: #FFD700;
+}
+
+.hub-header p {
+  font-size: 1rem;
+  color: var(--text-dark);
+  margin-bottom: 1.5rem;
+}
+
+/* =========================================
+   3. SEARCH & SUGGESTIONS
+   ========================================= */
+.search-container {
+  display: flex;
+  margin-bottom: 1rem;
+  gap: 10px;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.search-container.glow input[type="text"] {
+  box-shadow: 0 0 10px var(--accent);
+  border-color: var(--accent);
+}
+
+.search-container input[type="text"] {
+  flex: 1;
+  padding: 10px 16px;
+  font-size: 1rem;
+  border-radius: var(--border-radius);
+  border: 2px solid #ddd;
+  transition: all 0.3s ease;
+}
+
+.search-container input[type="text"]:hover {
+  border-color: #FFD700;
+  box-shadow: 0 0 8px rgba(255, 215, 0, 0.6);
+  transform: scale(1.02);
+}
+
+.search-container input[type="text"]:focus {
+  border-color: #FFC107;
+  box-shadow: 0 0 12px rgba(255, 215, 0, 0.8);
+  outline: none;
+  transform: scale(1.03);
+}
+
+.search-container button {
+  background: var(--accent-gradient);
+  color: var(--primary);
+  border: none;
+  border-radius: var(--border-radius);
+  padding: 0 20px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.search-container button:hover {
+  background: linear-gradient(135deg, #FFC107, #FFD700);
+  color: #fff;
+  transform: scale(1.05);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.suggestions {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  font-size: 0.95rem;
+  color: var(--text-dark);
+  opacity: 0.9;
+}
+
+.suggestions p {
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.suggestions ul {
+  list-style: none;
+  padding: 0;
+  display: inline-block;
+}
+
+.suggestions li {
+  display: inline-block;
+  margin: 0 8px;
+  background: var(--accent-gradient);
+  color: var(--primary);
+  padding: 6px 12px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: var(--transition);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.suggestions li:hover {
+  background: linear-gradient(135deg, #FFC107, #FFD700);
+  color: #fff;
+  transform: scale(1.05);
+}
+
+/* Push ELMS Account Recovery chip lower */
+.suggestions li:last-child {
+  margin-top: 12px;
+  display: block;
+}
+
+/* =========================================
+   4. RESULTS & CARDS
+   ========================================= */
+#result-heading {
+  text-align: center;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #002147;
+  margin: 1rem auto;
+}
+
+/* Using Flexbox for centered wrapping layout */
+.topics-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+  margin: 0 auto;
+  max-width: 900px;
+}
+
+.topic-card {
+  background-color: white;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  padding: 1rem;
+  border: 2px solid var(--primary);
+  width: 280px;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: var(--transition);
+}
+
+.topic-card.show {
+  animation: fadeInUp 0.6s ease forwards;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.topic-title {
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+  color: var(--primary);
+}
+
+.topic-category {
+  background: var(--accent-gradient);
+  color: var(--primary);
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.topic-description {
+  font-size: 0.9rem;
+  color: var(--text-dark);
+  margin-bottom: 0.5rem;
+}
+
+.learn-more-link {
+  display: inline-block;
+  background: var(--accent-gradient);
+  color: var(--primary);
+  padding: 8px 16px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 700;
+  transition: var(--transition);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+}
+
+.learn-more-link:hover {
+  background: linear-gradient(135deg, #FFC107, #FFD700);
+  color: #fff;
+  transform: scale(1.05);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* =========================================
+   5. INFO BOXES & DETAILS
+   ========================================= */
+.extra-info {
+  background-color: #fffdf5;
+  border-left: 5px solid #FFD700;
+  border-radius: var(--border-radius);
+  padding: 1rem;
+  margin: 1.5rem auto;
+  max-width: 600px;
+  text-align: center;
+  box-shadow: inset 0 0 8px rgba(255, 215, 0, 0.2);
+}
+
+.extra-info h2 {
+  color: #b8860b;
+  margin-bottom: 0.5rem;
+}
+
+.extra-info p {
+  font-size: 0.95rem;
+  color: var(--text-dark);
+}
+
+.extra-info.animate {
+  animation: fadeSlide 0.8s ease;
+}
+
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Topic Details Specifics */
+.topic-details-content {
+  background-color: #ffffff;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  padding: 1.5rem;
+  margin-top: 1rem;
+  animation: fadeSlide 0.6s ease;
+}
+
+.topic-details-title {
+  font-size: 1.4rem;
+  color: var(--primary);
+  margin-bottom: 0.5rem;
+}
+
+.topic-details-description {
+  background-color: #fffdf5;
+  border-left: 5px solid #FFD700;
+  border-radius: var(--border-radius);
+  padding: 1rem;
+  margin-bottom: 1rem;
+  box-shadow: inset 0 0 8px rgba(255, 215, 0, 0.2);
+}
+
+.topic-details-description h3 {
+  font-size: 1rem;
+  color: #b8860b;
+  margin-bottom: 0.3rem;
+}
+
+.topic-details-description p {
+  font-size: 0.95rem;
+  color: var(--text-dark);
+  line-height: 1.5;
+}
+
+/* =========================================
+   6. AUTH & FORMS
+   ========================================= */
+.auth-form {
+  background-color: white;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  padding: 2rem;
+  margin: 2rem auto;
+  max-width: 400px;
+  text-align: center;
+  transition: var(--transition);
+}
+
+.auth-form h2 {
+  color: var(--primary);
+  margin-bottom: 1rem;
+}
+
+.auth-form input {
+  width: 100%;
+  padding: 10px;
+  margin: 0.5rem 0;
+  border: 1px solid #ddd;
+  border-radius: var(--border-radius);
+  transition: var(--transition);
+}
+
+.auth-form input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 5px var(--accent);
+}
+
+.auth-form button {
+  width: 100%;
+  margin-top: 1rem;
+  background-color: var(--primary);
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.auth-form button:hover {
+  background-color: var(--primary-dark);
+  transform: translateY(-2px);
+}
+
+.auth-form span {
+  color: var(--accent);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+#error-message {
+  margin-top: 1rem;
+  color: red;
+  font-size: 0.9rem;
+}
+
+#signup-form {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+#signup-form.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================================
+   7. UTILITIES & BUTTONS
+   ========================================= */
+.welcome-box {
+  background-color: #e6ffed;
+  border-left: 4px solid #28a745;
+  border-radius: var(--border-radius);
+  padding: 1rem;
+  margin: 1.5rem auto;
+  max-width: 600px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  opacity: 1;
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+.welcome-box.fade-out {
+  opacity: 0;
+  transform: translateY(-20px);
+}
+
+.back-btn {
+  display: inline-block;
+  background: var(--accent-gradient);
+  color: var(--primary);
+  padding: 8px 16px;
+  border-radius: 25px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  border: none;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+  margin-bottom: 1rem;
+}
+
+.back-btn i {
+  margin-right: 6px;
+}
+
+.back-btn:hover {
+  background: linear-gradient(135deg, #FFC107, #FFD700);
+  color: #fff;
+  transform: scale(1.05);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* =========================================
+   8. USER PROFILE
+   ========================================= */
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  color: #002147;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.user-profile:hover {
+  color: #FFD700;
+  transform: scale(1.05);
+}
+
+.avatar i {
+  font-size: 1.6rem;
+  color: #002147;
+  transition: all 0.3s ease;
+}
+
+.user-profile:hover .avatar i {
+  color: #FFD700;
+}
+
+.dropdown-icon {
+  font-size: 0.9rem;
+  color: #002147;
+  transition: all 0.3s ease;
+}
+
+.user-profile:hover .dropdown-icon {
+  color: #FFD700;
+}
+
+/* =========================================
+   9. SCROLL TO TOP
+   ========================================= */
+.scroll-top-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: linear-gradient(135deg, #FFD700, #FFC107);
+  color: #002147;
+  border: none;
+  border-radius: 50px;
+  padding: 10px 16px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+  transition: opacity 0.4s ease, transform 0.3s ease;
+  z-index: 999;
+  opacity: 0;              /* start hidden */
+  pointer-events: none;    /* prevent clicks when hidden */
+}
+
+.scroll-top-btn.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: scale(1.05);
+}
+
+.scroll-top-btn:hover {
+  background: linear-gradient(135deg, #FFC107, #FFD700);
+  color: #fff;
+  transform: scale(1.1);
+}

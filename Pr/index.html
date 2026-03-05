@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STI College Carmona Cybersecurity Hub</title>
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="hub-header">
+    <div class="logo-section">
+      <img src="img/e713da70f0964f86be09d239049973fc.png" alt="STI College Carmona Logo" class="sti-logo" />
+      <h1><i class=""></i> STI College Carmona Cybersecurity Hub</h1>
+    </div>
+
+    <!-- Profile (hidden until login) -->
+    <div id="user-profile" class="user-profile hidden">
+      <span class="user-name">admin</span>
+      <div class="avatar">
+        <i class="fas fa-user-circle"></i>
+      </div>
+      <i class="n"></i>
+    </div>
+  </header>
+
+  <!-- Login Form -->
+  <div id="login-form" class="card auth-form">
+    <h2>Login</h2>
+    <input type="text" id="login-username" placeholder="Username" />
+    <input type="password" id="login-password" placeholder="Password" />
+    <button id="login-btn">Login</button>
+    <p id="error-message"></p>
+    <p>Don’t have an account? <span id="show-signup">Sign up</span></p>
+  </div>
+
+  <!-- Sign-Up Form -->
+  <div id="signup-form" class="card auth-form hidden">
+    <h2>Sign Up</h2>
+    <input type="text" id="signup-username" placeholder="Choose a Username" />
+    <input type="password" id="signup-password" placeholder="Choose a Password" />
+    <button id="signup-btn">Sign Up</button>
+    <p>Already have an account? <span id="show-login">Login</span></p>
+  </div>
+
+  <!-- Main App (hidden until login) -->
+  <div id="main-app" class="hidden">
+    <div class="search-container card">
+      <input type="text" id="search-input" placeholder="Search for security topics (e.g., 2FA, phishing)" />
+      <button id="search-btn">Search</button>
+    </div>
+
+    <div class="suggestions card">
+      <p>Try searching for:</p>
+      <ul>
+        <li>Two-Factor Authentication</li>
+        <li>Social Media Security</li>
+        <li>Phishing Awareness</li>
+        <li>ELMS Account Recovery</li>
+      </ul>
+    </div>
+
+    <!-- Tip of the Day -->
+    <div id="tip-box" class="extra-info card"></div>
+
+    <!-- Error + Results -->
+    <div id="error-container" class="hidden"></div>
+    <div id="result-heading"></div>
+    <div id="topics" class="topics-container"></div>
+
+    <!-- Topic Details -->
+    <div id="topic-details" class="hidden">
+      <button id="back-btn" class="back-btn"><i class="fas fa-arrow-left"></i> Back to topics</button>
+      <div class="topic-details-content"></div>
+    </div>
+  </div>
+
+  <!-- Script -->
+  <script src="script.js"></script>
+  <button id="scroll-top-btn" class="scroll-top-btn hidden">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+</body>
+</html>
